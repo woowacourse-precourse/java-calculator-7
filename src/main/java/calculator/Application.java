@@ -1,50 +1,22 @@
-package calculator.domain;
+package calculator;
 
-import java.util.Arrays;
-import java.util.regex.Pattern;
+import java.util.Scanner;
 
-public class Calculator {
-    private static final int CUSTOM_DELIMITER_START_INDEX = 2;
-    private static final int CUSTOM_DELIMITER_END_INDEX = 3;
-    private static final int CUSTOM_INPUT_START_INDEX = 5;
-    private static final String DEFAULT_DELIMITERS = ",|:";
-    private static final String PARSE_ERROR_MESSAGE = "잘못된 값을 입력했습니다.";
-    private final String[] formulas;
+public class Application {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("덧셈할 숫자들을 입력해주세요 (숫자 사이에는 공백 없이 입력): ");
+        String arr = sc.next();
+        sc.close();
 
-    public Calculator() {
-        this("");
-    }
-
-    public Calculator(String input) {
-        this.formulas = split(input);
-    }
-
-    private String[] split(String input) {
-        if (input.startsWith("//") && input.contains("\\n")) {
-            String delimiter = Pattern.quote(input.substring(CUSTOM_DELIMITER_START_INDEX, CUSTOM_DELIMITER_END_INDEX));
-            input = input.substring(input.indexOf("\\n") + 2);  // "\\n" 이후의 문자열을 추출합니다.
-            return input.split(delimiter);
+        int m = arr.length();
+        int sum = 0;
+        for (int i = 0; i < m; i++) {
+            char c = arr.charAt(i);
+            if (c >= '0' && c <= '9') { // 문자가 숫자인 경우
+                sum += c - '0'; // 문자를 숫자로 변환하여 더함
+            }
         }
-        return input.split(DEFAULT_DELIMITERS);
-    }
-
-    public int sum() {
-        return Arrays.stream(formulas).mapToInt(this::parse).sum();
-    }
-
-    private int parse(String input) {
-        try {
-            int number = Integer.parseInt(input.trim());  // trim을 추가하여 입력에서 공백을 제거합니다.
-            return validate(number);
-        } catch (NumberFormatException e) {
-            throw new IllegalArgumentException(PARSE_ERROR_MESSAGE, e);
-        }
-    }
-
-    private int validate(int number) {
-        if (number < 0) {
-            throw new IllegalArgumentException("음수는 허용되지 않습니다.");
-        }
-        return number;
+        System.out.println("결과: " + sum); // 결과 출력
     }
 }
