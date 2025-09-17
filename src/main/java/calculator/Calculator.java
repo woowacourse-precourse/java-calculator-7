@@ -3,7 +3,7 @@ package calculator;
 import static calculator.Extractor.*;
 
 public class Calculator {
-    private Separator separator;
+    private Delimiter delimiter;
     private String[] split;
     private int result;
     
@@ -14,8 +14,8 @@ public class Calculator {
 
         input = getNewInputIfCustom(input);
 
-        if (separator == null) {
-            separator = new Separator();
+        if (delimiter == null) {
+            delimiter = new Delimiter();
         }
 
         split = split(input);
@@ -26,15 +26,15 @@ public class Calculator {
 
     private String getNewInputIfCustom(String input) {
         if (input.matches("^//.\\\\n.*")) {
-            String customSeparator = extractCustomSeparator(input);
-            separator = new Separator(customSeparator);
+            String customDelimiter = extractCustomDelimiter(input);
+            delimiter = new Delimiter(customDelimiter);
             input = extractPureInput(input);
         }
         return input;
     }
 
     private String[] split(String input) {
-        return input.split("[" + separator.getSeparator() + "]");
+        return input.split("[" + delimiter.getDelimiter() + "]");
     }
 
     private void calculateResult() {
@@ -42,7 +42,7 @@ public class Calculator {
             // 만약 s가 숫자(양수)가 아니면 IllegalArgumentException 예외 발생
             try {
                 result += Integer.parseUnsignedInt(s);
-            } catch (NumberFormatException e) {
+            } catch (RuntimeException e) {
                 throw new IllegalArgumentException();
             }
         }

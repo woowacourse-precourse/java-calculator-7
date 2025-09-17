@@ -1,7 +1,7 @@
 package calculator;
 
 public abstract class Extractor {
-    public static String extractCustomSeparator(String input) {
+    public static String extractCustomDelimiter(String input) {
         return input.substring(2, 3);
     }
 
