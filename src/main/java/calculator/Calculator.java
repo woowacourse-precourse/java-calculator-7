@@ -1,6 +1,6 @@
 package calculator;
 
-import static extractor.Extractor.*;
+import static calculator.Extractor.*;
 
 public class Calculator {
     private Separator separator;

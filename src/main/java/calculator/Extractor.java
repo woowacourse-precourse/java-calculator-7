@@ -1,4 +1,4 @@
-package extractor;
+package calculator;
 
 public abstract class Extractor {
     public static String extractCustomSeparator(String input) {
