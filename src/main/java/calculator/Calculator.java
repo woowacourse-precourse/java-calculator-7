@@ -18,7 +18,7 @@ public class Calculator {
             delimiter = new Delimiter();
         }
 
-        numbers = split(input);
+        numbers = delimiter.split(input);
         calculateResult();
 
         return result;
@@ -31,10 +31,6 @@ public class Calculator {
             input = extractPureInput(input);
         }
         return input;
-    }
-
-    private String[] split(String input) {
-        return input.split("[" + delimiter.getDelimiter() + "]");
     }
 
     private void calculateResult() {

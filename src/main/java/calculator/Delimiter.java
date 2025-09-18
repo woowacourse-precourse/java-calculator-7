@@ -11,7 +11,7 @@ public class Delimiter {
         this.delimiter = ",:" + customDelimiter;
     }
 
-    public String getDelimiter() {
-        return delimiter;
+    public String[] split(String input) {
+        return input.split("[" + delimiter + "]");
     }
 }
