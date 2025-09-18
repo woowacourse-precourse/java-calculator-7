@@ -4,7 +4,7 @@ import static calculator.Extractor.*;
 
 public class Calculator {
     private Delimiter delimiter;
-    private String[] split;
+    private String[] numbers;
     private int result;
     
     public int calculate(String input) {
@@ -18,7 +18,7 @@ public class Calculator {
             delimiter = new Delimiter();
         }
 
-        split = split(input);
+        numbers = split(input);
         calculateResult();
 
         return result;
@@ -38,10 +38,10 @@ public class Calculator {
     }
 
     private void calculateResult() {
-        for (String s : split) {
+        for (String number : numbers) {
             // 만약 s가 숫자(양수)가 아니면 IllegalArgumentException 예외 발생
             try {
-                result += Integer.parseUnsignedInt(s);
+                result += Integer.parseUnsignedInt(number);
             } catch (RuntimeException e) {
                 throw new IllegalArgumentException();
             }
