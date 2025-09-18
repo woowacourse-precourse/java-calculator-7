@@ -1,7 +1,5 @@
 package calculator;
 
-import static calculator.Extractor.*;
-
 public class Calculator {
     private Delimiter delimiter;
     private String[] numbers;
@@ -26,9 +24,9 @@ public class Calculator {
 
     private String getNewInputIfCustom(String input) {
         if (input.matches("^//.\\\\n.*")) {
-            String customDelimiter = extractCustomDelimiter(input);
+            String customDelimiter = Extractor.extractCustomDelimiter(input);
             delimiter = new Delimiter(customDelimiter);
-            input = extractPureInput(input);
+            input = Extractor.extractPureInput(input);
         }
         return input;
     }
@@ -51,5 +49,15 @@ public class Calculator {
             throw new ArithmeticException("Overflow");
         }
         return result + number;
+    }
+
+    private abstract static class Extractor {
+        public static String extractCustomDelimiter(String input) {
+            return input.substring(2, 3);
+        }
+
+        public static String extractPureInput(String input) {
+            return input.substring(5);
+        }
     }
 }
