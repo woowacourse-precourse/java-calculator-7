@@ -40,11 +40,20 @@ public class Calculator {
     private void calculateResult() {
         for (String number : numbers) {
             // 만약 s가 숫자(양수)가 아니면 IllegalArgumentException 예외 발생
+            // 오버플로우 발생 시 예외 발생
             try {
-                result += Integer.parseUnsignedInt(number);
+                result = safeAdd(result, Integer.parseUnsignedInt(number));
             } catch (RuntimeException e) {
+                System.out.println(e);
                 throw new IllegalArgumentException();
             }
         }
+    }
+
+    private int safeAdd(int result, int number) {
+        if (result > Integer.MAX_VALUE - number) {
+            throw new ArithmeticException("Overflow");
+        }
+        return result + number;
     }
 }
