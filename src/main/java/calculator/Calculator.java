@@ -38,7 +38,6 @@ public class Calculator {
             try {
                 result = safeAdd(result, Integer.parseUnsignedInt(number));
             } catch (RuntimeException e) {
-                System.out.println(e);
                 throw new IllegalArgumentException();
             }
         }
